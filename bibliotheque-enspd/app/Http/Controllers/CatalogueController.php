@@ -34,6 +34,8 @@ class CatalogueController extends Controller
 
     public function show(Document $document)
     {
+        abort_unless($document->actif || request()->user()?->estBibliothecaireOuAdmin(), 404);
+
         return view('catalogue.show', [
             'document' => $document,
             'maReservation' => request()->user()

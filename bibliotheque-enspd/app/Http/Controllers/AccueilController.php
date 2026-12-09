@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Document;
 use App\Models\Emprunt;
 use App\Models\Passage;
+use App\Models\Penalite;
 use App\Models\Reservation;
 use App\Models\User;
 
@@ -26,8 +27,8 @@ class AccueilController extends Controller
             'emprunts' => $user->empruntsEnCours()->with('document')->latest('emprunte_at')->get(),
             'reservations' => $user->reservations()->with('document')->where('statut', 'active')->latest()->get(),
             'penalites' => $user->penalites()->with('emprunt.document')->where('payee', false)->get(),
-            'derniersPassages' => $user->passages()->latest()->limit(8)->get(),
-            'present' => $user->passages()->whereDate('created_at', today())->latest()->first()?->sens === 'entree',
+            'derniersPassages' => $user->passages()->latest('id')->limit(8)->get(),
+            'present' => $user->passages()->whereDate('created_at', today())->latest('id')->first()?->sens === 'entree',
             'bloque' => $user->aBlocage(),
         ];
 
@@ -37,7 +38,7 @@ class AccueilController extends Controller
                 'presentsAujourdhui' => Passage::whereDate('created_at', today())->where('sens', 'entree')->count(),
                 'empruntsEnRetard' => Emprunt::whereNull('retourne_at')->where('date_echeance', '<', now())->count(),
                 'reservationsActives' => Reservation::where('statut', 'active')->count(),
-                'penalitesImpayees' => \App\Models\Penalite::where('payee', false)->sum('montant'),
+                'penalitesImpayees' => Penalite::where('payee', false)->sum('montant'),
             ];
         }
 

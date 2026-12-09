@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Journal;
 use App\Models\Parametre;
+use App\Models\Passage;
 use App\Models\User;
 use App\Services\BibliothequeService;
 use Illuminate\Http\Request;
@@ -65,7 +66,7 @@ class PassageController extends Controller
         abort_unless(hash_equals((string) Parametre::get('token_porte'), $request->input('token')), 422);
 
         if (! $this->ipAutorisee($request)) {
-            return response()->json(['erreur' => "Scan autorisé uniquement depuis le réseau de la bibliothèque."], 403);
+            return response()->json(['erreur' => 'Scan autorisé uniquement depuis le réseau de la bibliothèque.'], 403);
         }
 
         $passage = $this->biblio->enregistrerPassage($request->user());
@@ -89,7 +90,7 @@ class PassageController extends Controller
     {
         return view('passages.presences', [
             'presents' => $this->biblio->presents(),
-            'passages' => \App\Models\Passage::with('user')->whereDate('created_at', today())->latest()->paginate(30),
+            'passages' => Passage::with('user')->whereDate('created_at', today())->latest()->paginate(30),
             'heureFermeture' => Parametre::get('heure_fermeture'),
         ]);
     }
@@ -105,7 +106,7 @@ class PassageController extends Controller
         $usager = User::findOrFail($donnees['user_id']);
         $operateur = $request->user();
 
-        \App\Models\Passage::create([
+        Passage::create([
             'user_id' => $usager->id,
             'sens' => $donnees['sens'],
             'enregistre_par' => $operateur->id,

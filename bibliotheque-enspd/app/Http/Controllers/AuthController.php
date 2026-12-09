@@ -6,7 +6,6 @@ use App\Models\Journal;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
@@ -70,7 +69,7 @@ class AuthController extends Controller
         if ($user->statut === 'en_attente') {
             Auth::logout();
 
-            return back()->withErrors(['email' => "Votre compte est en attente de validation par le bibliothécaire."]);
+            return back()->withErrors(['email' => 'Votre compte est en attente de validation par le bibliothécaire.']);
         }
 
         if ($user->statut === 'rejete') {

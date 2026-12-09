@@ -64,6 +64,10 @@
                             </div>
                             <button class="btn btn-primary w-100 py-2">Envoyer ma demande</button>
                         </form>
+                        <p class="small text-muted mt-3 mb-0"><i class="bi bi-shield-lock me-1"></i>
+                            Vos données (identité, justificatif, historique de passages) sont collectées uniquement pour la gestion de la bibliothèque.
+                            Le justificatif n'est consultable que par le personnel habilité.
+                        </p>
                         <p class="text-center small mt-4 mb-0">Déjà inscrit ? <a href="{{ route('connexion') }}" class="fw-semibold">Se connecter</a></p>
                     </div>
                 </div>

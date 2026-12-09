@@ -25,7 +25,7 @@ class DocumentController extends Controller
 
     public function create()
     {
-        return view('bibliothecaire.documents.form', ['document' => new Document(), 'types' => Document::TYPES]);
+        return view('bibliothecaire.documents.form', ['document' => new Document, 'types' => Document::TYPES]);
     }
 
     public function store(Request $request)
@@ -77,7 +77,7 @@ class DocumentController extends Controller
             'annee' => ['nullable', 'integer', 'min:1900', 'max:2100'],
             'cote' => ['required', 'string', 'max:60', Rule::unique('documents', 'cote')->ignore($id)],
             'quantite' => ['required', 'integer', 'min:1', 'max:500'],
-            'disponibles' => ['nullable', 'integer', 'min:0'],
+            'disponibles' => ['nullable', 'integer', 'min:0', 'lte:quantite'],
             'resume' => ['nullable', 'string', 'max:2000'],
             'actif' => ['boolean'],
         ]) + ['actif' => $request->boolean('actif', true)];

@@ -42,7 +42,7 @@
         <div class="card card-stat h-100"><div class="card-body d-flex align-items-center gap-3">
             <span class="stat-icon"><i class="bi bi-book"></i></span>
             <div>
-                <div class="fs-5 fw-bold">{{ $emprunts->count() }} / {{ $user->limiteEmprunts() }}</div>
+                <div class="fs-5 fw-bold">{{ $emprunts->count() }}{{ $user->limiteEmprunts() ? ' / '.$user->limiteEmprunts() : '' }}</div>
                 <div class="text-muted small">Emprunts en cours</div>
             </div>
         </div></div>

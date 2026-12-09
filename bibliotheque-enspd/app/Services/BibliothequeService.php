@@ -10,6 +10,7 @@ use App\Models\Passage;
 use App\Models\Penalite;
 use App\Models\Reservation;
 use App\Models\User;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -32,6 +33,10 @@ class BibliothequeService
 
     public function limitePour(User $user): int
     {
+        if ($user->estBibliothecaireOuAdmin()) {
+            return 999;
+        }
+
         return $user->role === 'enseignant'
             ? (int) Parametre::get('limite_enseignant')
             : (int) Parametre::get('limite_etudiant');
@@ -108,7 +113,10 @@ class BibliothequeService
     {
         $this->verifierEligibilite($usager);
 
-        $actifs = $usager->empruntsEnCours()->count();
+        $actifs = $usager->empruntsEnCours()->count()
+            + $usager->reservations()->where('statut', 'active')
+                ->when($reservation, fn ($q) => $q->where('id', '!=', $reservation->id))
+                ->count();
         throw_if($actifs >= $this->limitePour($usager),
             ValidationException::withMessages(['usager' => "Limite de {$this->limitePour($usager)} documents atteinte pour {$usager->name}."]));
 
@@ -118,6 +126,8 @@ class BibliothequeService
             if ($reservation) {
                 throw_if($reservation->statut !== 'active',
                     ValidationException::withMessages(['reservation' => 'Cette réservation n\'est plus active.']));
+                throw_if($reservation->user_id !== $usager->id || $reservation->document_id !== $document->id,
+                    ValidationException::withMessages(['reservation' => 'Cette réservation ne correspond pas à cet usager ou à ce document.']));
                 $reservation->update(['statut' => 'honoree', 'honoree_at' => now()]);
             } else {
                 throw_unless($document->disponibles > 0 && $document->actif,
@@ -130,7 +140,7 @@ class BibliothequeService
                 'document_id' => $document->id,
                 'enregistre_par' => $bibliothecaire->id,
                 'emprunte_at' => now(),
-                'date_echeance' => now()->addDays($this->dureeEmprunt()),
+                'date_echeance' => now()->addDays($this->dureeEmprunt())->endOfDay(),
             ]);
 
             Journal::enregistrer('emprunt', "Emprunt #{$emprunt->id} : « {$document->titre} » par {$usager->name}");
@@ -141,7 +151,7 @@ class BibliothequeService
 
     public function retourner(Emprunt $emprunt, User $bibliothecaire): ?Penalite
     {
-        return DB::transaction(function () use ($emprunt, $bibliothecaire) {
+        return DB::transaction(function () use ($emprunt) {
             $emprunt->update(['retourne_at' => now()]);
             $emprunt->document->increment('disponibles');
 
@@ -164,7 +174,7 @@ class BibliothequeService
 
     public function enregistrerPassage(User $user, ?User $operateur = null, ?string $note = null): Passage
     {
-        $dernier = $user->passages()->whereDate('created_at', today())->latest()->first();
+        $dernier = $user->passages()->whereDate('created_at', today())->latest('id')->first();
         $sens = ($dernier && $dernier->sens === 'entree') ? 'sortie' : 'entree';
 
         $passage = Passage::create([
@@ -184,18 +194,18 @@ class BibliothequeService
         return $passage;
     }
 
-    public function presents(): \Illuminate\Support\Collection
+    public function presents(): Collection
     {
         return Passage::whereDate('created_at', today())
             ->with('user')
             ->get()
             ->groupBy('user_id')
-            ->map(fn ($p) => $p->sortByDesc('created_at')->first())
+            ->map(fn ($p) => $p->sortByDesc('id')->first())
             ->filter(fn ($p) => $p->sens === 'entree')
             ->values();
     }
 
-    public function sortiesManquantes(): \Illuminate\Support\Collection
+    public function sortiesManquantes(): Collection
     {
         return $this->presents();
     }

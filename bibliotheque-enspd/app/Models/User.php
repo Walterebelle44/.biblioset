@@ -70,9 +70,15 @@ class User extends Authenticatable
         return $this->role === 'admin';
     }
 
-    public function limiteEmprunts(): int
+    public function limiteEmprunts(): ?int
     {
-        return $this->role === 'enseignant' ? 5 : 3;
+        if ($this->estBibliothecaireOuAdmin()) {
+            return null;
+        }
+
+        return (int) ($this->role === 'enseignant'
+            ? Parametre::get('limite_enseignant')
+            : Parametre::get('limite_etudiant'));
     }
 
     public function empruntsEnCours()
