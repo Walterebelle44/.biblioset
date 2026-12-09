@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Document;
 use App\Models\Emprunt;
 use App\Models\Passage;
-use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -17,7 +16,7 @@ class StatistiqueController extends Controller
         $periode = CarbonPeriod::create(now()->subDays(29), today());
 
         $passagesParJour = Passage::where('created_at', '>=', now()->subDays(29)->startOfDay())
-            ->select(DB::raw("date(created_at) as jour"), DB::raw('count(*) as total'))
+            ->select(DB::raw('date(created_at) as jour'), DB::raw('count(*) as total'))
             ->groupBy('jour')->pluck('total', 'jour');
 
         $empruntsParMois = Emprunt::where('emprunte_at', '>=', now()->subMonths(11)->startOfMonth())

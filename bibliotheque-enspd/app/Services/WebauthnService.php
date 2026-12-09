@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Models\User;
 use App\Models\WebauthnCredential;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use Symfony\Component\Serializer\SerializerInterface;
 use Webauthn\AttestationStatement\AttestationStatementSupportManager;
 use Webauthn\AttestationStatement\NoneAttestationStatementSupport;
@@ -31,7 +30,7 @@ class WebauthnService
 
     public function __construct()
     {
-        $manager = new AttestationStatementSupportManager([new NoneAttestationStatementSupport()]);
+        $manager = new AttestationStatementSupportManager([new NoneAttestationStatementSupport]);
         $this->serializer = (new WebauthnSerializerFactory($manager))->create();
     }
 
@@ -61,7 +60,7 @@ class WebauthnService
 
     private function factory(Request $request): CeremonyStepManagerFactory
     {
-        $factory = new CeremonyStepManagerFactory();
+        $factory = new CeremonyStepManagerFactory;
         $factory->setAllowedOrigins($this->origins($request));
         $factory->setSecuredRelyingPartyId([$this->rpId($request)]);
 
