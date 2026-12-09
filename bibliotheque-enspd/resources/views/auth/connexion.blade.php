@@ -4,34 +4,44 @@
 
 @section('contenu')
 <div class="row justify-content-center">
-    <div class="col-md-6 col-lg-5">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h4 class="mb-3">Connexion</h4>
-                <form method="post" action="{{ route('connexion') }}">
-                    @csrf
-                    <div class="mb-3">
-                        <label class="form-label">Adresse e-mail</label>
-                        <input type="email" name="email" id="email" class="form-control" value="{{ old('email') }}" required autofocus>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Mot de passe</label>
-                        <input type="password" name="password" class="form-control" required>
-                    </div>
-                    <div class="form-check mb-3">
-                        <input type="checkbox" name="remember" class="form-check-input" id="remember">
-                        <label class="form-check-label" for="remember">Rester connecté</label>
-                    </div>
-                    <button class="btn btn-primary w-100">Se connecter</button>
-                </form>
+    <div class="col-lg-9 col-xl-8">
+        <div class="card auth-card shadow-sm fade-up">
+            <div class="row g-0">
+                <div class="col-md-5 auth-side p-5 d-none d-md-flex">
+                    <i class="bi bi-book-half display-3 mb-3"></i>
+                    <h4 class="fw-bold">Bon retour !</h4>
+                    <p class="opacity-75 small">Retrouvez vos emprunts, vos réservations et enregistrez vos passages à la bibliothèque de l'ENSPD.</p>
+                </div>
+                <div class="col-md-7">
+                    <div class="card-body p-4 p-lg-5">
+                        <h4 class="fw-bold mb-1">Connexion</h4>
+                        <p class="text-muted small mb-4">Accédez à votre espace usager.</p>
+                        <form method="post" action="{{ route('connexion') }}">
+                            @csrf
+                            <div class="form-floating mb-3">
+                                <input type="email" name="email" id="email" class="form-control" placeholder="e-mail" value="{{ old('email') }}" required autofocus>
+                                <label for="email">Adresse e-mail</label>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input type="password" name="password" class="form-control" placeholder="mot de passe" required>
+                                <label>Mot de passe</label>
+                            </div>
+                            <div class="form-check mb-3">
+                                <input type="checkbox" name="remember" class="form-check-input" id="remember">
+                                <label class="form-check-label" for="remember">Rester connecté</label>
+                            </div>
+                            <button class="btn btn-primary w-100 py-2">Se connecter</button>
+                        </form>
 
-                <hr>
-                <button class="btn btn-outline-dark w-100" id="btn-passkey" type="button">
-                    <i class="bi bi-fingerprint"></i> Connexion biométrique (clé d'accès)
-                </button>
-                <div id="passkey-msg" class="small text-muted mt-2 text-center"></div>
+                        <div class="text-center my-3 text-muted small">— ou —</div>
+                        <button class="btn btn-outline-dark w-100 py-2" id="btn-passkey" type="button">
+                            <i class="bi bi-fingerprint me-1"></i> Connexion biométrique
+                        </button>
+                        <div id="passkey-msg" class="small text-muted mt-2 text-center"></div>
 
-                <p class="text-center small mt-3 mb-0">Pas de compte ? <a href="{{ route('inscription') }}">S'inscrire</a></p>
+                        <p class="text-center small mt-4 mb-0">Pas de compte ? <a href="{{ route('inscription') }}" class="fw-semibold">S'inscrire</a></p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

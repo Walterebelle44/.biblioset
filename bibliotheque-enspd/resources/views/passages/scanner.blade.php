@@ -5,15 +5,16 @@
 @section('contenu')
 <div class="row justify-content-center">
     <div class="col-md-7 col-lg-6">
-        <div class="card shadow-sm">
+        <div class="card fade-up overflow-hidden">
+            <div class="text-center p-4" style="background:var(--b-grad);color:#fff">
+                <i class="bi bi-qr-code-scan display-4"></i>
+                <h4 class="fw-bold mt-2 mb-1">Enregistrer un passage</h4>
+                <p class="small opacity-75 mb-0">Scannez le QR code affiché à la porte.<br>Le sens (entrée ou sortie) est détecté automatiquement.</p>
+            </div>
             <div class="card-body p-4 text-center">
-                <h4><i class="bi bi-qr-code-scan"></i> Enregistrer un passage</h4>
-                <p class="text-muted small">Scannez le QR code affiché à la porte de la bibliothèque.
-                Le sens (entrée ou sortie) est détecté automatiquement.</p>
-
-                <div id="lecteur" class="mx-auto" style="max-width:400px"></div>
+                <div id="lecteur" class="mx-auto scan-pulse overflow-hidden" style="max-width:400px;border-radius:1rem"></div>
                 <div id="resultat-scan" class="mt-3"></div>
-                <p class="small text-muted mt-2">Ne photographiez pas le QR code : scannez-le directement à la porte.</p>
+                <p class="small text-muted mt-3 mb-0"><i class="bi bi-shield-check me-1"></i> Ne photographiez pas le QR code : scannez-le directement à la porte.</p>
             </div>
         </div>
     </div>

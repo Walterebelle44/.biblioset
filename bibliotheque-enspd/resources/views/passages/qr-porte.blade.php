@@ -5,14 +5,17 @@
 @section('contenu')
 <div class="row justify-content-center">
     <div class="col-md-6">
-        <div class="card shadow-sm text-center">
+        <div class="card fade-up text-center overflow-hidden">
+            <div class="p-4" style="background:var(--b-grad);color:#fff">
+                <i class="bi bi-qr-code display-4"></i>
+                <h4 class="fw-bold mt-2 mb-0">QR code de la porte</h4>
+            </div>
             <div class="card-body p-4">
-                <h4><i class="bi bi-qr-code"></i> QR code de la porte</h4>
                 <p class="text-muted small">Imprimez et affichez ce code à l'entrée de la bibliothèque.
                 Chaque usager connecté le scanne à l'entrée puis à la sortie.</p>
-                <div id="qr" class="d-inline-block my-3 border p-3 bg-white"></div>
+                <div class="qr-frame my-3"><div id="qr"></div></div>
                 <p class="small text-break text-muted">{{ $url }}</p>
-                <button class="btn btn-outline-secondary btn-sm" onclick="window.print()"><i class="bi bi-printer"></i> Imprimer</button>
+                <button class="btn btn-primary" onclick="window.print()"><i class="bi bi-printer me-1"></i> Imprimer</button>
             </div>
         </div>
     </div>
