@@ -87,6 +87,12 @@
             <div class="small text-muted">Pénalités impayées</div>
         </div></div></a></div>
     </div>
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a href="{{ route('biblio.documents.create') }}" class="btn btn-primary"><i class="bi bi-plus-circle me-1"></i> Ajouter un document</a>
+        <a href="{{ route('biblio.documents.index') }}" class="btn btn-outline-secondary"><i class="bi bi-journal-bookmark me-1"></i> Gérer le catalogue</a>
+        <a href="{{ route('biblio.reservations.index') }}" class="btn btn-outline-secondary"><i class="bi bi-bookmark me-1"></i> Réservations</a>
+        <a href="{{ route('biblio.porte') }}" class="btn btn-outline-secondary"><i class="bi bi-qr-code me-1"></i> QR de la porte</a>
+    </div>
 @endif
 
 <div class="row g-4">
